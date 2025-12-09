@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html
+	data-th-replace="~{components/layout(title= #{title},content=~{ :: #content})}">
+<head>
+<meta charset="UTF-8">
+<title>Purchase Form</title>
+
+</head>
+
+<body class="bg-light">
+
+	<div id="content">
+
+		<h2 class="text-primary fw-bold mb-4">
+			<i class="bi bi-bag-plus-fill me-2"></i> Purchase Form
+		</h2>
+
+		<div class="card shadow-sm">
+
+			<div class="card-header d-flex align-items-center">
+				<i class="bi bi-receipt-cutoff me-2"></i>
+				<h5 class="mb-0">Create New Purchase</h5>
+			</div>
+
+			<div class="card-body">
+
+				<form action="/purchase/save" method="post">
+
+					<div class="mb-3">
+						<label class="form-label">Supplier</label> <select
+							class="form-select" name="supplierId" required>
+							<option value="">Select Supplier</option>
+							<option value="1">ABC Supplier</option>
+							<option value="2">Global Trading</option>
+							<option value="3">Sun Star Co.</option>
+						</select>
+					</div>
+
+					<div class="mb-3">
+						<label class="form-label">Order Date</label> <input type="date"
+							class="form-control" name="orderDate" required>
+					</div>
+
+					<div class="mb-3">
+						<label class="form-label">Issued Date</label> <input type="date"
+							class="form-control" name="issuedDate" required>
+					</div>
+
+					<hr>
+
+					<h5 class="fw-bold mb-3">
+						<i class="bi bi-cart-plus-fill me-2"></i> Purchase Items
+					</h5>
+
+					<table class="table table-bordered" id="purchaseTable">
+						<thead class="table-light">
+							<tr>
+								<th style="width: 30%">Product</th>
+								<th style="width: 15%">Qty</th>
+								<th style="width: 20%">Price</th>
+								<th style="width: 20%">Total</th>
+								<th style="width: 5%"></th>
+							</tr>
+						</thead>
+
+						<tbody>
+							<tr>
+								<td><select name="productId[]" class="form-select" required>
+										<option value="">Select Product</option>
+										<option value="1">Coca Cola</option>
+										<option value="2">Rice Bag</option>
+										<option value="3">Laptop</option>
+								</select></td>
+
+								<td><input type="number" name="qty[]"
+									class="form-control qty" min="1" value="1" required></td>
+
+								<td><input type="number" name="price[]"
+									class="form-control price" step="0.01" min="0" value="0"
+									required></td>
+
+								<td><input type="number" class="form-control lineTotal"
+									readonly></td>
+
+								<td class="text-center">
+									<button type="button"
+										class="btn btn-outline-danger btn-sm removeRow">&times;</button>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+
+					<button type="button" class="btn btn-outline-primary mb-3"
+						id="addRow">
+						<i class="bi bi-plus-circle"></i> Add Product
+					</button>
+
+					<hr>
+
+					<div class="mb-3">
+						<label class="form-label">Grand Total</label> <input type="number"
+							id="grandTotal" name="grandTotal" class="form-control" readonly>
+					</div>
+
+					<div class="d-flex justify-content-end mt-3">
+						<a href="/purchase/list" class="btn btn-outline-secondary me-2">
+							<i class="bi bi-x-circle"></i> Cancel
+						</a>
+						<button type="submit" class="btn btn-outline-primary">
+							<i class="bi bi-check-circle"></i> Save Purchase
+						</button>
+					</div>
+
+				</form>
+
+			</div>
+		</div>
+
+		<script>
+        function updateLineTotal(row) {
+            let qty = parseFloat(row.querySelector(".qty").value) || 0;
+            let price = parseFloat(row.querySelector(".price").value) || 0;
+            row.querySelector(".lineTotal").value = (qty * price).toFixed(2);
+            updateGrandTotal();
+        }
+
+        function updateGrandTotal() {
+            let total = 0;
+            document.querySelectorAll(".lineTotal").forEach(input => {
+                total += parseFloat(input.value) || 0;
+            });
+            document.getElementById("grandTotal").value = total.toFixed(2);
+        }
+
+        document.getElementById("addRow").addEventListener("click", function () {
+            let tbody = document.querySelector("#purchaseTable tbody");
+            let newRow = tbody.rows[0].cloneNode(true);
+
+            newRow.querySelector(".qty").value = 1;
+            newRow.querySelector(".price").value = 0;
+            newRow.querySelector(".lineTotal").value = "";
+
+            tbody.appendChild(newRow);
+        });
+
+        document.addEventListener("input", function (e) {
+            if (e.target.classList.contains("qty") || e.target.classList.contains("price")) {
+                updateLineTotal(e.target.closest("tr"));
+            }
+        });
+
+        document.addEventListener("click", function (e) {
+            if (e.target.classList.contains("removeRow")) {
+                let row = e.target.closest("tr");
+                if (document.querySelectorAll("#purchaseTable tbody tr").length > 1) {
+                    row.remove();
+                    updateGrandTotal();
+                }
+            }
+        });
+    </script>
+
+	</div>
+
+</body>
+</html>

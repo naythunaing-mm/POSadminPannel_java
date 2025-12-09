@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html
+	data-th-replace="~{components/layout(title= #{title},content=~{ :: #content})}">
+<head>
+<meta charset="UTF-8">
+<title>Sale Detail</title>
+
+</head>
+
+<body class="bg-light">
+
+	<div id="content">
+
+		<!-- Page Title -->
+		<div class="mb-4 d-flex align-items-center gap-2">
+			<i class="bi bi-receipt-cutoff text-primary fs-1"></i>
+			<h2 class="text-primary fw-bold m-0">Sale Detail</h2>
+		</div>
+
+		<!-- Sale Info Card -->
+		<div class="card shadow-sm mb-4">
+			<div class="card-header d-flex align-items-center gap-2 bg-light">
+				<i class="bi bi-card-list text-primary fs-5"></i>
+				<h5 class="mb-0 fw-bold">Sale Information</h5>
+			</div>
+
+			<div class="card-body">
+				<div class="row mb-3">
+					<div class="col-md-4">
+						<label class="fw-bold">Sale ID:</label>
+						<div>2fd3f6e3-b93d-4e17-9b23-3319ff286d9a</div>
+					</div>
+
+					<div class="col-md-4">
+						<label class="fw-bold">Customer:</label>
+						<div>Mg Mg</div>
+					</div>
+
+					<div class="col-md-2">
+						<label class="fw-bold">Date:</label>
+						<div>2025-01-12</div>
+					</div>
+
+					<div class="col-md-2">
+						<label class="fw-bold">Time:</label>
+						<div>14:35</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Sale Items Card -->
+		<div class="card shadow-sm">
+			<div class="card-header d-flex align-items-center gap-2 bg-light">
+				<i class="bi bi-basket2-fill text-primary fs-5"></i>
+				<h5 class="mb-0 fw-bold">Sale Items</h5>
+			</div>
+
+			<div class="card-body">
+
+				<table class="table table-bordered table-striped">
+					<thead class="table-light">
+						<tr>
+							<th style="width: 40%">Product</th>
+							<th style="width: 15%">Qty</th>
+							<th style="width: 20%">Price</th>
+							<th style="width: 20%">Total</th>
+						</tr>
+					</thead>
+
+					<tbody>
+						<tr>
+							<td>Coca Cola</td>
+							<td>2</td>
+							<td>1500</td>
+							<td>3000</td>
+						</tr>
+
+						<tr>
+							<td>T-Shirt</td>
+							<td>1</td>
+							<td>12000</td>
+							<td>12000</td>
+						</tr>
+
+						<tr>
+							<td>Laptop</td>
+							<td>1</td>
+							<td>450000</td>
+							<td>450000</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<div class="d-flex justify-content-end">
+					<div class="text-end">
+						<h5 class="fw-bold">
+							Grand Total: <span class="text-primary">465,000 Ks</span>
+						</h5>
+					</div>
+				</div>
+
+			</div>
+		</div>
+
+		<!-- Back Button -->
+		<div class="mt-3 d-flex justify-content-end">
+			<a href="/sale/list" class="btn btn-outline-secondary"> <i
+				class="bi bi-arrow-left-circle"></i> Back to List
+			</a>
+		</div>
+
+	</div>
+
+</body>
+</html>

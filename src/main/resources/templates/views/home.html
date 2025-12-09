@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html 
+    data-th-replace="~{components/layout(title= #{title}, content=~{ :: #content})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+</head>
+
+<body>
+<div id="content">
+
+    <div class="mb-4 d-flex align-items-center gap-2">
+        <i class="bi bi-speedometer2 text-primary fs-1"></i>
+        <h2 class="text-primary fw-bold m-0">Dashboard</h2>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <i class="bi bi-box-seam text-primary fs-1"></i>
+                    <div>
+                        <h5 class="fw-bold m-0">Products</h5>
+                        <p class="text-muted small m-0">Manage all products</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <i class="bi bi-cart-plus text-success fs-1"></i>
+                    <div>
+                        <h5 class="fw-bold m-0">Purchases</h5>
+                        <p class="text-muted small m-0">Track purchase orders</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <i class="bi bi-cash-coin text-warning fs-1"></i>
+                    <div>
+                        <h5 class="fw-bold m-0">Sales</h5>
+                        <p class="text-muted small m-0">View sales records</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <i class="bi bi-people-fill text-danger fs-1"></i>
+                    <div>
+                        <h5 class="fw-bold m-0">Suppliers</h5>
+                        <p class="text-muted small m-0">Supplier management</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <h4 class="fw-bold">Quick Actions</h4>
+        <div class="d-flex gap-3 mt-3">
+
+            <a href="/product/form" class="btn btn-outline-primary">
+                <i class="bi bi-plus-circle"></i> Add Product
+            </a>
+
+            <a href="/purchase/form" class="btn btn-outline-success">
+                <i class="bi bi-cart-plus"></i> Add Purchase
+            </a>
+
+            <a href="/sale/form" class="btn btn-outline-warning">
+                <i class="bi bi-cash-stack"></i> Add Sale
+            </a>
+
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
