@@ -16,8 +16,8 @@
 				<i class="bi bi-receipt-cutoff me-2"></i> Purchase Detail
 			</h2>
 
-			<a href="/purchase/list" class="btn btn-outline-secondary">
-				<i class="bi bi-arrow-left-circle me-1"></i> Back to List
+			<a href="/purchase/list" class="btn btn-outline-secondary"> <i
+				class="bi bi-arrow-left-circle me-1"></i> Back to List
 			</a>
 		</div>
 
@@ -32,22 +32,22 @@
 
 				<div class="row mb-3">
 					<div class="col-md-4">
-						<label class="fw-bold">
-							<i class="bi bi-hash me-1"></i> Purchase ID:
+						<label class="fw-bold"> <i class="bi bi-hash me-1"></i>
+							Purchase ID:
 						</label>
 						<div>UUID-SAMPLE-12345</div>
 					</div>
 
 					<div class="col-md-4">
-						<label class="fw-bold">
-							<i class="bi bi-building me-1"></i> Supplier:
+						<label class="fw-bold"> <i class="bi bi-building me-1"></i>
+							Supplier:
 						</label>
 						<div>ABC Trading</div>
 					</div>
 
 					<div class="col-md-4">
-						<label class="fw-bold">
-							<i class="bi bi-calendar-date me-1"></i> Order Date:
+						<label class="fw-bold"> <i
+							class="bi bi-calendar-date me-1"></i> Order Date:
 						</label>
 						<div>2025-02-10</div>
 					</div>
@@ -55,8 +55,8 @@
 
 				<div class="row mb-3">
 					<div class="col-md-4">
-						<label class="fw-bold">
-							<i class="bi bi-calendar-check me-1"></i> Issued Date:
+						<label class="fw-bold"> <i
+							class="bi bi-calendar-check me-1"></i> Issued Date:
 						</label>
 						<div>2025-02-12</div>
 					</div>
@@ -77,10 +77,13 @@
 				<table class="table table-bordered">
 					<thead class="table-light">
 						<tr>
-							<th style="width: 35%"><i class="bi bi-box-seam me-1"></i> Product</th>
+							<th style="width: 35%"><i class="bi bi-box-seam me-1"></i>
+								Product</th>
 							<th style="width: 15%"><i class="bi bi-123 me-1"></i> Qty</th>
-							<th style="width: 20%"><i class="bi bi-currency-dollar me-1"></i> Price</th>
-							<th style="width: 20%"><i class="bi bi-calculator me-1"></i> Total</th>
+							<th style="width: 20%"><i class="bi bi-currency-dollar me-1"></i>
+								Price</th>
+							<th style="width: 20%"><i class="bi bi-calculator me-1"></i>
+								Total</th>
 						</tr>
 					</thead>
 
@@ -103,13 +106,32 @@
 
 				<div class="text-end mt-3">
 					<h5 class="fw-bold">
-						<i class="bi bi-wallet2 me-2"></i>
-						Grand Total: <span class="text-primary">133000</span>
+						<i class="bi bi-wallet2 me-2"></i> Grand Total: <span
+							class="text-primary">133000</span>
 					</h5>
 				</div>
 
 			</div>
 		</div>
+
+		<!-- Buttons -->
+		<div class="mt-3 d-flex justify-content-between">
+
+			<button onclick="printVoucher()" class="btn btn-outline-success">
+				<i class="bi bi-printer-fill"></i> Print Voucher (PDF)
+			</button>
+
+			<a href="/purchase/list" class="btn btn-outline-secondary"> <i
+				class="bi bi-arrow-left-circle"></i> Back to List
+			</a>
+		</div>
+
+		<script>
+			function printVoucher() {
+				const saleId = "2fd3f6e3-b93d-4e17-9b23-3319ff286d9a";
+				window.location.href = "/purchase/print";
+			}
+		</script>
 
 	</div>
 

@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Sale List</title>
+
 </head>
 
 <body class="bg-light">
@@ -20,6 +21,23 @@
 			<a href="/sale/form" class="btn btn-outline-primary"> <i
 				class="bi bi-plus-circle"></i> Add New Sale
 			</a>
+		</div>
+
+		<div class="mb-3 d-flex gap-2">
+			<form action="/sale/upload-excel" method="post"
+				enctype="multipart/form-data">
+				<label for="excelFile" class="btn btn-outline-secondary"> <i
+					class="bi bi-file-earmark-arrow-up"></i> Import Excel
+				</label> <input type="file" id="excelFile" name="file" class="d-none"
+					accept=".xlsx,.xls" onchange="this.form.submit()">
+			</form>
+
+			<a href="/sale/export-excel" class="btn btn-outline-success"> <i
+				class="bi bi-file-earmark-spreadsheet"></i> Export Excel
+			</a> <a href="/sale/export-pdf" class="btn btn-outline-danger"> <i
+				class="bi bi-filetype-pdf"></i> Export PDF
+			</a>
+
 		</div>
 
 		<div class="card shadow-sm">

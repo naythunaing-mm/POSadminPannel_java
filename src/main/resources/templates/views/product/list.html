@@ -1,83 +1,101 @@
 <!DOCTYPE html>
 <html
-	data-th-replace="~{components/layout(title= #{title},content=~{ :: #content})}">
+    data-th-replace="~{components/layout(title= #{title},content=~{ :: #content})}">
 <head>
 <meta charset="UTF-8">
+<title>Product List</title>
+
 </head>
 
-<body>
-	<div id="content">
+<body class="bg-light">
 
-		<div class="d-flex justify-content-between align-items-center mb-4">
-			<h2 class="text-primary fw-bold">
-				<i class="bi bi-box-seam"></i>
-				Product List
-			</h2>
+<div id="content">
 
-			<a href="/product/form" class="btn btn-outline-primary"> <i
-				class="bi bi-plus-circle"></i> Add New Product
-			</a>
-		</div>
+    <div class="d-flex justify-content-between align-items-center mb-4">
 
-		<div class="card shadow-sm">
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-box-seam text-primary fs-1"></i>
+            <h2 class="text-primary fw-bold m-0">Product List</h2>
+        </div>
 
-			<div class="card-header">
-				<h5 class="mb-0">
-					<i class="bi bi-collection"></i>
-					Products
-				</h5>
-			</div>
+        <div class="d-flex gap-2">
+            <!-- ADD PRODUCT -->
+            <a href="/product/form" class="btn btn-outline-primary">
+                <i class="bi bi-plus-circle"></i> Add Product
+            </a>
+        </div>
 
-			<div class="card-body">
-
-				<table class="table table-striped table-hover">
-					<thead class="table-light">
-						<tr>
-							<th><i class="bi bi-hash"></i> ID</th>
-							<th><i class="bi bi-tag"></i> Name</th>
-							<th><i class="bi bi-layers"></i> Category</th>
-							<th><i class="bi bi-aspect-ratio"></i> Size</th>
-							<th><i class="bi bi-check-circle"></i> Status</th>
-							<th class="text-end"><i class="bi bi-gear"></i> Actions</th>
-						</tr>
-					</thead>
-
-					<tbody>
-						<tr>
-							<td>1</td>
-							<td>Coca Cola</td>
-							<td>Drink</td>
-							<td>Large</td>
-							<td><span class="badge bg-success">Active</span></td>
-							<td class="text-end"><a href="/product/edit/1"
-								class="btn btn-sm btn-outline-warning"> <i
-									class="bi bi-pencil-square"></i> Edit
-							</a> <a href="/product/delete/1"
-								class="btn btn-sm btn-outline-danger"> <i
-									class="bi bi-trash"></i> Delete
-							</a></td>
-						</tr>
-
-						<tr>
-							<td>2</td>
-							<td>T-Shirt</td>
-							<td>Clothing</td>
-							<td>Medium</td>
-							<td><span class="badge bg-secondary">Inactive</span></td>
-							<td class="text-end"><a href="/product/edit/2"
-								class="btn btn-sm btn-outline-warning"> <i
-									class="bi bi-pencil-square"></i> Edit
-							</a> <a href="/product/delete/2"
-								class="btn btn-sm btn-outline-danger"> <i
-									class="bi bi-trash"></i> Delete
-							</a></td>
-						</tr>
-					</tbody>
-				</table>
-
-			</div>
-		</div>
-
+    </div>
+	<div class="my-3 d-flex flex-wrap gap-2">
+	
+	    <!-- IMPORT EXCEL (UPLOAD + AUTO SUBMIT) -->
+	    <form action="/product/import/excel" method="post" enctype="multipart/form-data" class="m-0">
+	        <label class="btn btn-outline-secondary d-flex align-items-center gap-2 m-0">
+	            <i class="bi bi-file-earmark-arrow-up-fill"></i> 
+	            Import Excel
+	            <input type="file" name="file" accept=".xlsx,.xls" hidden onchange="this.form.submit()">
+	        </label>
+	    </form>
+	
+	    <!-- EXPORT EXCEL -->
+	    <a href="/product/export/excel" class="btn btn-outline-success d-flex align-items-center gap-2">
+	        <i class="bi bi-file-earmark-excel-fill"></i>
+	        Export Excel
+	    </a>
+	
+	    <!-- EXPORT PDF -->
+	    <a href="/product/export/pdf" class="btn btn-outline-danger d-flex align-items-center gap-2">
+	        <i class="bi bi-file-earmark-pdf-fill"></i>
+	        Export PDF
+	    </a>
+	
 	</div>
+
+
+    <div class="card shadow-sm">
+
+        <div class="card-header d-flex align-items-center gap-2 bg-light">
+            <i class="bi bi-collection"></i>
+            <h5 class="mb-0 fw-bold">Products</h5>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-striped table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th><i class="bi bi-hash"></i> ID</th>
+                        <th><i class="bi bi-tag"></i> Name</th>
+                        <th><i class="bi bi-layers"></i> Category</th>
+                        <th><i class="bi bi-aspect-ratio"></i> Size</th>
+                        <th><i class="bi bi-check-circle"></i> Status</th>
+                        <th class="text-end"><i class="bi bi-gear"></i> Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Coca Cola</td>
+                        <td>Drink</td>
+                        <td>Large</td>
+                        <td><span class="badge bg-success">Active</span></td>
+                        <td class="text-end">
+                            <a href="/product/edit/1" class="btn btn-sm btn-outline-warning">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+                            <a href="/product/delete/1" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i> Delete
+                            </a>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
 </body>
 </html>
